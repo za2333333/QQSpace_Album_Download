@@ -73,7 +73,7 @@ class MyWidget(QWidget):
         self.ui.pushButton2_2.clicked.connect(self.checkdata)
 
     def tab3(self):
-        '''定义tab3中的控件属性和功能'''
+        '''定义tab2中的控件属性和功能'''
         self.ui.textBrowser3_1.setText(
             '1、点击确认已读按钮后，会在Chrome浏览器中打开QQ空间登录页面\n'
             '2、在QQ空间登录页面中登录你的QQ，等待浏览器跳转至你的空间并完全加载后，再点击确认登录按钮\n'
