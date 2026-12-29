@@ -70,7 +70,7 @@ Logger = Logger().logger
 def decorate_log(func):
     @wraps(func)
     # @wraps(view_func)的作用: 不改变使用装饰器原有函数的结构(如name, doc)，即不改变hbp()的结构
-    # 在hbp()使用__name__返回的是hbp,使用__doc__返回的是hbp()的注释
+    # 在hbp()使用__name__返回的是hbp,使用__doc__返回的是hbp的注释
     def log(*args,**kwargs):
         # *args表示任何多个无名参数，它是一个tuple；** kwargs表示关键字参数，它是一个dict
         Logger.info(f'------开始执行{func.__name__}-----')
