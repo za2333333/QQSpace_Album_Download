@@ -159,7 +159,7 @@ class MySignals(QObject):
 # 实例化
 global_ms = MySignals()
 
-# 继承QWidget类，以获取其的属性和方法
+# 继承QWidget类，以获取其属性和方法
 class MyWidget(QWidget):
     '''d定义UI的基础控件和自定义控件'''
     def __init__(self):
@@ -277,8 +277,8 @@ class MyWidget(QWidget):
     @decorate_log
     def next2(self):
         '''tab1中确认按钮关联的功能，用于跳转到tab2'''
-        self.ui.tab_1.setEnabled(False)
         self.ui.tab_2.setEnabled(True)
+        self.ui.tab_1.setEnabled(False)
         self.ui.tabWidget.setCurrentIndex(1)
 
     @decorate_log
@@ -521,7 +521,7 @@ class MyWidget(QWidget):
                     g_tk, usernum, data[0], usernum, int(data[2])))
             else:
                 url = (
-                            "https://h5.qzone.qq.com/proxy/domain/photo.qzone.qq.com/fcgi-bin/cgi_list_photo?g_tk=%s&callback=shine0_Callback&t=826272405&mode=0&idcNum=4&hostUin=%s&topicId=%s&noTopic=0&uin=%s&pageStart=0&pageNum=%d&skipCmtCount=0&singleurl=1&batchId=&notice=0&appid=4&inCharset=utf-8&outStyle=json&format=jsonp&json_esc=1&question=&answer=&callbackFun=shine0&_=1668081263010" % (
+                            "https://h5.qzone.qq.com/proxy/domain/photo.qzone.qq.com/fcgi-bin/cgi_list_photo?g_tk=%s&callback=shine0_Callback&t=826272405&mode=0&idcNum=4&hostUin=%s&topicId=%s&noTopic=0&uin=%s&pageStart=0&pageNum=%d&skipCmtCount=0&singleurl=1&batchId=&notice=0&appid=4&inCharset=utf-8&outCharset=utf-8&source=qzone&plat=qzone&outstyle=json&format=jsonp&json_esc=1&question=&answer=&callbackFun=shine0&_=1668081263010" % (
                     g_tk, usernum, data[0], usernum, int(data[2])))
             self.urllist.append(url)
             olddata = data
@@ -799,7 +799,7 @@ class MyWidget(QWidget):
                 # aiohttp raise_for_status 抛的 ClientResponseError 自带 403/404 状态码，正好覆盖「被拒」场景
                 self.record_fail(photo_list, f'{type(ex).__name__}: {ex}')
 
-                # print(f"Some other errors happened during fetching the photo '{photo_list[0]}'  '{photo_list[1]}'  '{photo_list[2]}'  during the fetching: {str(ex)}.")
+                # print(f"Some other errors happened during fetching the photo '{photo_list[0]}'  '{photo_list[1]}'  '{photo_list[2]}': {str(ex)}.")
                 return False
 
     async def _download_with_retries(self, session, photos):

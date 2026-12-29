@@ -14,14 +14,14 @@ BASE_PATH = os.path.dirname(os.path.realpath(__file__))    # 基础路径
 
 # 存放日志文件的路径
 LOG_PATH = os.path.join(BASE_PATH,"log")
-if not os.path.exists(LOG_PATH):    # 判断括号内的内容是否存在的意思，括号内的可以是一个文件路径
+if not os.path.exists(LOG_PATH):    # 判断括号里的文件是否存在的意思，括号内的可以是文件路径
     os.mkdir(LOG_PATH)  # 用于以数字权限模式创建目录
 
 class Logger():
     def __init__(self):
         # 创建日志路径和时间
         """知识点解析 #time strftime()函数接收以时间元组，并返回以可读字符串表示当地的时间，格式由参数format决定。"""
-        # 日志命名，format函数笔记中
+        # 日志命名，format函数笔记中有
         self.logname = os.path.join(LOG_PATH,"{}.log".format(time.strftime("%Y%m%d")))
         # 创建一个logger日志对象
         self.logger = logging.getLogger("log")  # 将log初始化
@@ -34,7 +34,7 @@ class Logger():
         """模块参数详解：
             %(asctime)s：字符串形式的当前时间。默认格式是 “2003-07-08 16:49:45,896”。逗号后面的是毫秒
             %(filename)s：调用日志输出函数的模块的文件名
-            %(lineno)d：调用日志输出函数的语句所在的行号
+            %(lineno)d：调用日志输出函数的语句所在的代码行
             %(levelname)s：文本形式的日志级别
             %(message)s：用户输出的消息"""
 
@@ -45,7 +45,7 @@ class Logger():
         self.filelogger = logging.FileHandler(self.logname,mode='a',encoding='UTF-8',delay=True)
             # delay=True（L1）：第一条日志真正写入时才建当天文件，import 瞬间不再留下 0 字节空文件
             # FileHandler继承自StreamHandler。将日志信息输出到磁盘文件上
-            # 可以理解为，以UTF-8的格式追加log到logname的文件中
+            # 可以理解为用UTF-8的格式追加log到logname的文件中
             # 个人理解为：handler是控制log文件的，logger是控制程序文件的，logger.addHandler(handler)，确定程序的log要写到哪个文件
         # 创建StreamHandler对象
         self.console = logging.StreamHandler()
@@ -70,7 +70,7 @@ Logger = Logger().logger
 def decorate_log(func):
     @wraps(func)
     # @wraps(view_func)的作用: 不改变使用装饰器原有函数的结构(如name, doc)，即不改变hbp()的结构
-    # 在hbp()使用__name__返回的是hbp,使用__doc__返回的是hbp的注释
+    # 在hbp()使用__name__返回的是hbp,使用__doc__返回的是hbp()的注释
     def log(*args,**kwargs):
         # *args表示任何多个无名参数，它是一个tuple；** kwargs表示关键字参数，它是一个dict
         Logger.info(f'------开始执行{func.__name__}-----')
